@@ -1,231 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>PRIYADHARSINI TV | BPR Entertainment</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>PRIYADHARSINI TV | BPR Entertainment</title>
 <style>
-  @import url('https://googleapis.com');
-
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: #040914; color: #ffffff; padding-bottom: 75px; overflow-x: hidden; }
-
-  /* Custom Gold & Red Mass Logo Styling */
-  .mass-logo-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-  .mass-title {
-    font-family: 'Cinzel', serif; font-weight: 900; letter-spacing: 2px;
-    background: linear-gradient(180deg, #ff3b3b 0%, #b80000 60%, #7a0000 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0px 2px 0px #f5b942) drop-shadow(0px 0px 10px rgba(245, 185, 66, 0.6));
-  }
-  .tv-shield {
-    background: linear-gradient(135deg, #1b3b70, #09152b);
-    border: 2px solid #f5b942; color: #fff; font-weight: 900;
-    padding: 1px 12px; border-radius: 4px 4px 14px 14px;
-    box-shadow: 0 0 12px rgba(245, 185, 66, 0.7);
-    letter-spacing: 2px; margin-top: -4px;
-  }
-
-  /* Splash Screen */
-  #splash {
-    position: fixed; inset: 0;
-    background: radial-gradient(circle at center, #0e254d 0%, #030710 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    z-index: 9999; transition: opacity 0.6s ease;
-  }
-  #splash .mass-title { font-size: 32px; text-align: center; padding: 0 10px; }
-  #splash .tv-shield { font-size: 16px; margin-top: 4px; }
-  .bpr-tag {
-    color: #f5b942; font-size: 12px; letter-spacing: 4px; font-weight: 700;
-    margin-top: 18px; text-transform: uppercase;
-  }
-  .gold-bar {
-    width: 160px; height: 4px; background: rgba(245, 185, 66, 0.2);
-    border-radius: 4px; margin-top: 20px; overflow: hidden;
-  }
-  .gold-progress {
-    width: 100%; height: 100%; background: linear-gradient(90deg, #f5b942, #ff3b3b, #f5b942);
-    animation: loadBar 1.8s ease-in-out forwards;
-  }
-  @keyframes loadBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(0); } }
-
-  /* Sticky Mass Header */
-  header {
-    background: rgba(6, 14, 30, 0.95); backdrop-filter: blur(10px);
-    padding: 10px 15px; display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid rgba(245, 185, 66, 0.35);
-    position: sticky; top: 0; z-index: 500;
-  }
-  header .mass-title { font-size: 17px; }
-  header .tv-shield { font-size: 10px; padding: 0 8px; }
-  .header-right { display: flex; align-items: center; gap: 8px; }
-  .live-pill {
-    background: linear-gradient(90deg, #ff1e1e, #a80000);
-    border: 1px solid #f5b942; color: #fff; font-size: 11px; font-weight: 800;
-    padding: 4px 10px; border-radius: 20px; display: flex; align-items: center; gap: 5px;
-    box-shadow: 0 0 10px rgba(255, 30, 30, 0.5);
-  }
-  .dot { width: 7px; height: 7px; background: #fff; border-radius: 50%; animation: blink 1s infinite; }
-  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-
-  /* Video Player Section */
-  .player-wrapper {
-    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
-    border-bottom: 2px solid #f5b942; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8);
-  }
-  iframe { width: 100%; height: 100%; border: none; }
-
-  /* Now Playing Strip */
-  .now-playing-card {
-    background: linear-gradient(90deg, #0b1936, #132852);
-    padding: 12px 15px; display: flex; align-items: center; justify-content: space-between;
-  }
-  .np-info h2 { font-size: 16px; font-weight: 800; color: #f5b942; }
-  .np-info p { font-size: 12px; color: #cbd5e1; }
-  .share-btn {
-    background: rgba(245, 185, 66, 0.15); border: 1px solid #f5b942;
-    color: #f5b942; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
-    cursor: pointer;
-  }
-
-  /* Breaking Ticker */
-  .ticker {
-    background: linear-gradient(90deg, #8f0000, #d40000, #8f0000);
-    color: #fff; padding: 6px 0; font-size: 12px; font-weight: 700;
-    overflow: hidden; white-space: nowrap; border-top: 1px solid #f5b942; border-bottom: 1px solid #f5b942;
-  }
-  .ticker span { display: inline-block; padding-left: 100%; animation: scrollText 20s linear infinite; }
-  @keyframes scrollText { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-
-  /* Category Filter Pills */
-  .filter-row {
-    display: flex; gap: 8px; overflow-x: auto; padding: 14px 15px 6px;
-    scrollbar-width: none;
-  }
-  .filter-row::-webkit-scrollbar { display: none; }
-  .filter-pill {
-    background: #0d1d3b; border: 1px solid #1e3a6e; color: #cbd5e1;
-    padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600;
-    white-space: nowrap; cursor: pointer; transition: 0.2s;
-  }
-  .filter-pill.active {
-    background: linear-gradient(135deg, #f5b942, #d48c14);
-    color: #040914; border-color: #fff; font-weight: 800;
-  }
-
-  /* Channel Cards Grid */
-  .section-head {
-    padding: 12px 15px 10px; display: flex; justify-content: space-between; align-items: center;
-  }
-  .section-head h3 { font-size: 15px; font-weight: 800; color: #f5b942; letter-spacing: 0.5px; }
-  .section-head span { font-size: 11px; color: #94a3b8; }
-
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 15px; }
-  .card {
-    background: linear-gradient(160deg, #102347 0%, #071124 100%);
-    border: 1px solid #1f3c70; border-radius: 14px; padding: 16px 12px;
-    text-align: center; cursor: pointer; position: relative; overflow: hidden;
-    transition: transform 0.2s, border-color 0.2s;
-  }
-  .card:active { transform: scale(0.96); }
-  .card.active {
-    border: 2px solid #f5b942;
-    background: linear-gradient(160deg, #1a3566 0%, #0b1830 100%);
-    box-shadow: 0 0 18px rgba(245, 185, 66, 0.35);
-  }
-  .card-badge {
-    position: absolute; top: 8px; right: 8px; font-size: 9px; font-weight: 800;
-    background: #e50914; color: #fff; padding: 2px 6px; border-radius: 4px;
-  }
-  .card-icon {
-    width: 48px; height: 48px; margin: 0 auto 8px; border-radius: 12px;
-    background: rgba(245, 185, 66, 0.12); border: 1px solid rgba(245, 185, 66, 0.4);
-    display: flex; align-items: center; justify-content: center; font-size: 24px;
-  }
-  .card h4 { font-size: 14px; font-weight: 800; color: #fff; }
-  .card p { font-size: 11px; color: #94a3b8; margin-top: 2px; }
-
-  /* Bottom App Bar */
-  .bottom-bar {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
-    background: rgba(6, 14, 30, 0.98); border-top: 1px solid rgba(245, 185, 66, 0.35);
-    display: flex; justify-content: space-around; align-items: center; z-index: 500;
-  }
-  .tab { text-align: center; color: #8faad6; font-size: 11px; font-weight: 600; cursor: pointer; }
-  .tab.active { color: #f5b942; }
-  .tab span { display: block; font-size: 19px; margin-bottom: 2px; }
-</style>
-</head>
-<body>
-
-  <!-- Mass Splash Screen -->
-  <div id="splash">
-    <div class="mass-logo-wrap">
-      <div class="mass-title">PRIYADHARSINI</div>
-      <div class="tv-shield">TV</div>
-    </div>
-    <div class="bpr-tag">BPR Entertainment</div>
-    <div class="gold-bar"><div class="gold-progress"></div></div>
-  </div>
-
-  <!-- Header -->
-  <header>
-    <div class="mass-logo-wrap" style="align-items: flex-start;">
-      <div class="mass-title">PRIYADHARSINI</div>
-      <div class="tv-shield">TV</div>
-    </div>
-    <div class="header-right">
-      <div class="live-pill"><div class="dot"></div> ON AIR</div>
-    </div>
-  </header>
-
-  <!-- Main OTT Player -->
-  <div class="player-wrapper">
-    <!-- Note: Replace VIDEO_ID below with your YouTube Live or Video ID -->
-    <iframe id="player" src="https://youtube.com" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
-  </div>
-
-  <!-- Now Playing Bar -->
-  <div class="now-playing-card">
-    <div class="np-info">
-      <h2 id="npTitle">BPR TV HD</h2>
-      <p id="npDesc">24x7 Flagship Tamil Family Entertainment</p>
-    </div>
-    <button class="share-btn" onclick="shareApp()">📲 Share App</button>
-  </div>
-
-  <!-- Breaking News Ticker -->
-  <div class="ticker">
-    <span>★ PRIYADHARSINI TV — BPR ENTERTAINMENT NETWORK ★ Watch BPR TV, BPR Music, BPR Cinema, BPR News, BPR Game, BPR Comedy & BPR Reels 24x7 Free! ★</span>
-  </div>
-
-  <!-- Category Filters -->
-  <div class="filter-row">
-    <div class="filter-pill active" onclick="filterChannels('all', this)">All (7)</div>
-    <div class="filter-pill" onclick="filterChannels('ent', this)">Entertainment</div>
-    <div class="filter-pill" onclick="filterChannels('movies', this)">Cinema & Music</div>
-    <div class="filter-pill" onclick="filterChannels('fun', this)">Game & Comedy</div>
-  </div>
-
-  <!-- Channels Grid -->
-  <div class="section-head">
-    <h3>BPR LIVE CHANNELS</h3>
-    <span>Tap to Switch</span>
-  </div>
-
-  <div class="grid" id="channelGrid">
-    <div class="card active" data-cat="ent" onclick="switchChannel(this, 'BPR TV HD', '24x7 Flagship Family Entertainment', 'https://youtube.com')">
-      <div class="card-badge">LIVE</div>
-      <div class="card-icon">📺</div>
-      <h4>BPR TV</h4>
-      <p>Main Network</p>
-    </div>
-
-    <div class="card" data-cat="movies" onclick="switchChannel(this, 'BPR Music HD', '24x7 Non-Stop Tamil Hit Songs', 'https://youtube.com')">
-      <div class="card-badge">HD</div>
-      <div class="card-icon">🎵</div>
-      <h4>BPR Music</h4>
-      <p>Hits & Melodies</p>
-    </div>
-
-    <div class="card" data-cat="movies" onclick="switchChannel(this, 'BPR Cinema', 'Superhit Movies & Mass Scenes', 'https://youtube.com')">
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#040914;color:#fff;padding-bottom:75px;overflow-x:hidden}
+.mass-title{font-weight:900;letter-spacing:2px;background:linear-gradient(180deg,#ff3b3b,#b80000);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #f5b942)}
+.tv-shield{background:linear-gradient(135deg,#1b3b70,#09152b);border:2px solid #f5b942;color:#fff;font-weight:900;padding:1px 12px;border-radius:4px 4px 14px 14px;letter-spacing:2px}
+#splash{position:fixed;inset:0;background:radial-gradient(circle,#0e254d,#030710);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s}
+#splash .mass-title{font-size:32px;text-align:center}
+.bpr-tag{color:#f5b942;font-size:12px;letter-spacing:4px;font-weight:700;margin-top:18px}
+.gold-bar{width:160px;height:4px;background:rgba(245,185,66,.2);border-radius:4px;margin-top:20px;overflow:hidden}
+.gold-progress{width:100%;height:100%;background:linear-gradient(90deg,#f5b942,#ff3b3b,#f5b942);animation:load 1.8s forwards}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(0)}}
+header{background:rgba(6,14,30,.95);padding:10px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(245,185,66,.35);position:sticky;top:0;z-index:500}
+.live-pill{background:#ff1e1e;border:1px solid #f5b942;color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px}
+.player{width:100%;aspect-ratio:16/9;background:#000;border-bottom:2px solid #f5b942}
+iframe{width:100%;height:100%;border:0}
+.np{background:linear-gradient(90deg,#0b1936,#132852);padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
+.np h2{font-size:16px;color:#f5b942}.np p{font-size:12px;color:#cbd5e1}
+.share{background:rgba(245,185,66,.15);border:1px solid #f5b942;color:#f5b942;padding:6px 12px;border-radius:8px;font-weight:700}
+.ticker{background:linear-gradient(90deg,#8f0000,#d40000,#8f0000);padding:6px 0;font-size:12px;font-weight:700;overflow:hidden;white-space:nowrap;border-top:1px solid #f5b942;border-bottom:1px solid #f5b942}
+.ticker span{display:inline-block;padding-left:100%;animation:scr 20s linear infinite}
+@keyframes scr{to{transform:translateX(-100%)}}
+.filter{display:flex;gap:8px;overflow-x:auto;padding:14px 15px 6px}
+.pill{background:#0d1d3b;border:1px solid #1e3a6e;color:#cbd5e1;padding:6px 14px;border-radius:20px;font-size:12px;white-space:nowrap}
+.pill.active{background:#f5b942;color:#040914;font-weight:800}
+.head{padding:12px 15px;display:flex;justify-content:space-between}.head h3{font-size:15px;color:#f5b942}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{background:linear-gradient(160deg,#102347,#071124);border:1px solid #1f3c70;border-radius:14px;padding:16px 12px;text-align:center;position:relative}
+.card:active{transform:scale(.96)}.card.active{border:2px solid #f5b942;box-shadow:0 0 18px rgba(245,185,66,.35)}
+.badge{position:absolute;top:8px;right:8px;font-size:9px;background:#e50914;padding:2px 6px;border-radius:4px;font-weight:800}
+.icon{width:48px;height:48px;margin:0 auto 8px;border-radius:12px;background:rgba(245,185,66,.12);border:1px solid rgba(245,185,66,.4);display:flex;align-items:center;justify-content:center;font-size:24px}
+.card h4{font-size:14px}.card p{font-size:11px;color:#94a3b8}
+.controls{padding:15px;text-align:center}input{padding:12px;width:80%;border-radius:10px;border:0;margin:5px;color:#000}.btn{padding:12px 18px;border:0;border-radius:20px;font-weight:800;margin:5px}.add{background:#00e676}.del{background:#ff1744;color:#fff}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:64px;background:#060e1e;border-top:1px solid rgba(245,185,66,.35);display:flex;justify-content:space-around;align-items:center;z-index:500}
+.tab{text-align:center;color:#8faad6;font-size:11px}.tab.active{color:#f5b942}.tab span{display:block;font-size:19px}
+.confetti{position:fixed;top:0;width:10px;height:14px;z-index:9999;animation:fall 1.2s linear forwards}
+@keyframes fall{to{transform:translateY(100vh) rotate(720deg);opacity:0}}
+</style></head><body>
+<div id="splash"><div class="mass-title">PRIYADHARSINI</div><div class="tv-shield">TV</div><div class="bpr-tag">BPR ENTERTAINMENT</div><div class="gold-bar"><div class="gold-progress"></div></div></div>
+<header><div><div class="mass-title" style="font-size:17px">PRIYADHARSINI</div><div class="tv-shield" style="font-size:10px">TV</div></div><div class="live-pill">● ON AIR</div></header>
+<div class="player"><iframe id="player" src="https://www.youtube.com/embed/live_stream?channel=UC-9-kyTW8ZkZNDHQJ6FgpwQ" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe></div>
+<div class="np"><div><h2 id="npTitle">BPR TV HD</h2><p id="npDesc">24x7 Flagship Tamil Family Entertainment</p></div><button class="share" onclick="shareApp()">📲 Share</button></div>
+<div class="ticker"><span>★ PRIYADHARSINI TV — BPR ENTERTAINMENT NETWORK ★ BPR TV, BPR Music, BPR Cinema, BPR News, BPR Game, BPR Comedy & BPR Reels 24x7 Free! ★</span></div>
+<div class="filter"><div class="pill active" onclick="filterC('all',this)">All (7)</div><div class="pill" onclick="filterC('ent',this)">Entertainment</div><div class="pill" onclick="filterC('movies',this)">Cinema & Music</div><div class="pill" onclick="filterC('fun',this)">Game & Comedy</div></div>
+<div class="head"><h3>BPR LIVE CHANNELS</h3><span>Tap to Switch</span
